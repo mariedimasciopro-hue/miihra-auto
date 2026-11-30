@@ -8,7 +8,9 @@ FROM n8nio/n8n:2.42.6
 
 # Entrypoint wrapper: forwards Railway's PORT to n8n's N8N_PORT
 USER root
-RUN apk add --no-cache ffmpeg
+COPY --from=mwader/static-ffmpeg:8.1.2 /ffmpeg /usr/local/bin/ffmpeg
+COPY --from=mwader/static-ffmpeg:8.1.2 /ffprobe /usr/local/bin/ffprobe
+RUN ffmpeg -version && ffprobe -version
 COPY docker-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 RUN chmod +x /usr/local/bin/railway-entrypoint.sh
 
