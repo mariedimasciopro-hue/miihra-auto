@@ -1,4 +1,4 @@
-# n8n version: 2.35.4 — bump when updating
+# MIIHRA AUTO - n8n 2.42.6 avec FFmpeg
 # Official n8n Docker image already has:
 #   - docker-entrypoint.sh (via tini) for graceful shutdown/restart
 #   - Port 5678 exposed
